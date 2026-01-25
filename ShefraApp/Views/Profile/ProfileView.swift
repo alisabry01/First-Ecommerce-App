@@ -67,15 +67,21 @@ struct ProfileView: View {
                         
                         Divider().padding(.leading, 60)
                         
-                        ProfileMenuItem(icon: "heart.fill", title: "Favorites", color: .accentRed)
+                        NavigationLink(destination: FavoritesView()) {
+                            ProfileMenuItem(icon: "heart.fill", title: "Favorites", color: .accentRed)
+                        }
                         
                         Divider().padding(.leading, 60)
                         
-                        ProfileMenuItem(icon: "location.fill", title: "Addresses", color: .info)
+                        NavigationLink(destination: AddressesView()) {
+                            ProfileMenuItem(icon: "location.fill", title: "Addresses", color: .info)
+                        }
                         
                         Divider().padding(.leading, 60)
                         
-                        ProfileMenuItem(icon: "creditcard.fill", title: "Payment Methods", color: .accent)
+                        NavigationLink(destination: PaymentMethodsView()) {
+                            ProfileMenuItem(icon: "creditcard.fill", title: "Payment Methods", color: .accent)
+                        }
                         
                         Divider().padding(.leading, 60)
                         
@@ -83,11 +89,15 @@ struct ProfileView: View {
                         
                         Divider().padding(.leading, 60)
                         
-                        ProfileMenuItem(icon: "gear", title: "Settings", color: .textSecondary)
+                        NavigationLink(destination: SettingsView()) {
+                            ProfileMenuItem(icon: "gear", title: "Settings", color: .textSecondary)
+                        }
                         
                         Divider().padding(.leading, 60)
                         
-                        ProfileMenuItem(icon: "questionmark.circle.fill", title: "Help & Support", color: .info)
+                        NavigationLink(destination: HelpSupportView()) {
+                            ProfileMenuItem(icon: "questionmark.circle.fill", title: "Help & Support", color: .info)
+                        }
                     }
                     .background(Color.cardBackground)
                     .cornerRadius(AppRadius.md)

@@ -145,7 +145,7 @@ struct CartItemRow: View {
                 HStack(spacing: 12) {
                     Button(action: {
                         withAnimation {
-                            cartManager.updateQuantity(for: item, quantity: item.quantity - 1)
+                            _ = cartManager.updateQuantity(for: item, quantity: item.quantity - 1)
                         }
                     }) {
                         Image(systemName: "minus.circle.fill")
@@ -159,13 +159,17 @@ struct CartItemRow: View {
                     
                     Button(action: {
                         withAnimation {
-                            cartManager.updateQuantity(for: item, quantity: item.quantity + 1)
+                            let result = cartManager.updateQuantity(for: item, quantity: item.quantity + 1)
+                            if case .failure(let error) = result {
+                                print(error.localizedDescription)
+                            }
                         }
                     }) {
                         Image(systemName: "plus.circle.fill")
                             .font(.system(size: 24))
                             .foregroundColor(.primary)
                     }
+                    .disabled(item.quantity >= item.product.stock)
                     
                     Spacer()
                     

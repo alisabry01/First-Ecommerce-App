@@ -9,8 +9,8 @@ import SwiftUI
 
 @main
 struct ShefraApp: App {
-    @StateObject private var authManager = AuthManager()
-    @StateObject private var cartManager = CartManager()
+    @StateObject private var authManager = AuthManager.shared
+    @StateObject private var cartManager = CartManager.shared
     
     var body: some Scene {
         WindowGroup {
@@ -80,7 +80,7 @@ struct MainTabView: View {
 struct ContentView_Previews: PreviewProvider {
     static var previews: some View {
         ContentView()
-            .environmentObject(AuthManager())
-            .environmentObject(CartManager())
+            .environmentObject(AuthManager.shared)
+            .environmentObject(CartManager.shared)
     }
 }

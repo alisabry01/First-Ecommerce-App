@@ -139,7 +139,11 @@ struct RegisterView: View {
             try await authManager.register(name: name, email: email, phone: phone, password: password)
             dismiss()
         } catch {
-            errorMessage = error.localizedDescription
+            if let validationError = error as? ValidationError {
+                errorMessage = validationError.errorDescription ?? "Unknown error"
+            } else {
+                errorMessage = error.localizedDescription
+            }
             showError = true
         }
     }
