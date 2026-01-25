@@ -123,7 +123,11 @@ struct LoginView: View {
         do {
             try await authManager.login(email: email, password: password)
         } catch {
-            errorMessage = error.localizedDescription
+            if let validationError = error as? ValidationError {
+                errorMessage = validationError.errorDescription ?? "Unknown error"
+            } else {
+                errorMessage = error.localizedDescription
+            }
             showError = true
         }
     }

@@ -9,45 +9,49 @@ import SwiftUI
 
 struct OrdersView: View {
     @State private var selectedOrder: Order?
+    @State private var orders: [Order] = []
     
-    // Mock orders
-    let orders: [Order] = [
-        Order(
-            orderNumber: "ORD-12345",
-            items: [],
-            subtotal: 45.99,
-            deliveryFee: 5.99,
-            tax: 3.68,
-            total: 55.66,
-            status: .outForDelivery,
-            deliveryAddress: Address(label: "Home", street: "123 Main St", city: "San Francisco", state: "CA", zipCode: "94102"),
-            paymentMethod: PaymentMethod(type: .creditCard, last4: "4242", cardBrand: "Visa"),
-            vendor: MockDataService.shared.vendors.first!,
-            createdAt: Date().addingTimeInterval(-3600),
-            estimatedDelivery: Date().addingTimeInterval(1800),
-            trackingUpdates: [
-                TrackingUpdate(status: .pending, message: "Order received", timestamp: Date().addingTimeInterval(-3600)),
-                TrackingUpdate(status: .confirmed, message: "Order confirmed by vendor", timestamp: Date().addingTimeInterval(-3000)),
-                TrackingUpdate(status: .preparing, message: "Your order is being prepared", timestamp: Date().addingTimeInterval(-2400)),
-                TrackingUpdate(status: .outForDelivery, message: "Order is out for delivery", timestamp: Date().addingTimeInterval(-1800))
-            ]
-        ),
-        Order(
-            orderNumber: "ORD-12344",
-            items: [],
-            subtotal: 32.50,
-            deliveryFee: 5.99,
-            tax: 2.60,
-            total: 41.09,
-            status: .delivered,
-            deliveryAddress: Address(label: "Home", street: "123 Main St", city: "San Francisco", state: "CA", zipCode: "94102"),
-            paymentMethod: PaymentMethod(type: .applePay),
-            vendor: MockDataService.shared.vendors[1],
-            createdAt: Date().addingTimeInterval(-86400),
-            estimatedDelivery: Date().addingTimeInterval(-84600),
-            trackingUpdates: []
-        )
-    ]
+    // Load persisted orders, fall back to mock data for demo
+    private func loadOrders() {
+        let persistedOrders = OrderStorage.shared.getAllOrders()
+        orders = persistedOrders.isEmpty ? [
+            Order(
+                orderNumber: "ORD-12345",
+                items: [],
+                subtotal: 45.99,
+                deliveryFee: 5.99,
+                tax: 3.68,
+                total: 55.66,
+                status: .outForDelivery,
+                deliveryAddress: Address(label: "Home", street: "123 Main St", city: "San Francisco", state: "CA", zipCode: "94102"),
+                paymentMethod: PaymentMethod(type: .creditCard, last4: "4242", cardBrand: "Visa"),
+                vendor: MockDataService.shared.vendors.first!,
+                createdAt: Date().addingTimeInterval(-3600),
+                estimatedDelivery: Date().addingTimeInterval(1800),
+                trackingUpdates: [
+                    TrackingUpdate(status: .pending, message: "Order received", timestamp: Date().addingTimeInterval(-3600)),
+                    TrackingUpdate(status: .confirmed, message: "Order confirmed by vendor", timestamp: Date().addingTimeInterval(-3000)),
+                    TrackingUpdate(status: .preparing, message: "Your order is being prepared", timestamp: Date().addingTimeInterval(-2400)),
+                    TrackingUpdate(status: .outForDelivery, message: "Order is out for delivery", timestamp: Date().addingTimeInterval(-1800))
+                ]
+            ),
+            Order(
+                orderNumber: "ORD-12344",
+                items: [],
+                subtotal: 32.50,
+                deliveryFee: 5.99,
+                tax: 2.60,
+                total: 41.09,
+                status: .delivered,
+                deliveryAddress: Address(label: "Home", street: "123 Main St", city: "San Francisco", state: "CA", zipCode: "94102"),
+                paymentMethod: PaymentMethod(type: .applePay),
+                vendor: MockDataService.shared.vendors[1],
+                createdAt: Date().addingTimeInterval(-86400),
+                estimatedDelivery: Date().addingTimeInterval(-84600),
+                trackingUpdates: []
+            )
+        ] : persistedOrders
+    }
     
     var body: some View {
         NavigationView {
@@ -76,6 +80,9 @@ struct OrdersView: View {
             .navigationTitle("My Orders")
             .sheet(item: $selectedOrder) { order in
                 OrderDetailView(order: order)
+            }
+            .onAppear {
+                loadOrders()
             }
         }
     }

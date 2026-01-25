@@ -76,7 +76,7 @@ struct ProductCard: View {
                     
                     Button(action: {
                         withAnimation(.spring(response: 0.3)) {
-                            cartManager.addItem(product)
+                            _ = cartManager.addItem(product)
                         }
                     }) {
                         Image(systemName: cartManager.contains(product) ? "checkmark.circle.fill" : "plus.circle.fill")
@@ -90,7 +90,7 @@ struct ProductCard: View {
         .padding(8)
         .background(Color.cardBackground)
         .cornerRadius(AppRadius.md)
-        .shadow(color: Color.black.opacity(0.08), radius: 8, y: 4)
+        .shadow(color: Color(red: 0, green: 0, blue: 0).opacity(0.08), radius: 8, y: 4)
         .onTapGesture(perform: onTap)
     }
 }
@@ -115,7 +115,7 @@ struct CategoryCard: View {
             : LinearGradient(colors: [Color.surfaceBackground, Color.surfaceBackground], startPoint: .topLeading, endPoint: .bottomTrailing)
         )
         .cornerRadius(AppRadius.md)
-        .shadow(color: isSelected ? Color.primary.opacity(0.3) : Color.black.opacity(0.05), radius: 8, y: 4)
+        .shadow(color: isSelected ? Color.primary.opacity(0.3) : SwiftUI.Color.black.opacity(0.05), radius: 8, y: 4)
     }
 }
 
@@ -230,7 +230,7 @@ struct VendorCard: View {
         .padding()
         .background(Color.cardBackground)
         .cornerRadius(AppRadius.md)
-        .shadow(color: Color.black.opacity(0.08), radius: 8, y: 4)
+        .shadow(color: Color(red: 0, green: 0, blue: 0).opacity(0.08), radius: 8, y: 4)
     }
 }
 
@@ -304,3 +304,4 @@ struct OrderStatusBadge: View {
         .cornerRadius(AppRadius.full)
     }
 }
+

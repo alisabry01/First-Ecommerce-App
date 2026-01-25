@@ -181,8 +181,13 @@ struct ProductDetailView: View {
                         // Add to Cart Button
                         Button(action: {
                             withAnimation(.spring(response: 0.3)) {
-                                cartManager.addItem(product, quantity: quantity)
-                                dismiss()
+                                let result = cartManager.addItem(product, quantity: quantity)
+                                switch result {
+                                case .success:
+                                    dismiss()
+                                case .failure(let error):
+                                    print(error.localizedDescription)
+                                }
                             }
                         }) {
                             HStack {
@@ -203,6 +208,7 @@ struct ProductDetailView: View {
                             .cornerRadius(AppRadius.md)
                             .shadow(color: Color.primary.opacity(0.3), radius: 8, y: 4)
                         }
+                        .disabled(quantity > product.stock)
                     }
                     .padding()
                     .background(

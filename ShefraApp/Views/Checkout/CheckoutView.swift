@@ -170,6 +170,9 @@ struct CheckoutView: View {
             ]
         )
         
+        // Save order to storage
+        OrderStorage.shared.saveOrder(order)
+        
         placedOrder = order
         showOrderConfirmation = true
         cartManager.clearCart()
